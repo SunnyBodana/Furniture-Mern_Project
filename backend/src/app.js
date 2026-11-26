@@ -22,6 +22,13 @@ const allowedOrigins = (process.env.CORS_ORIGINS || '')
   .map(o => o.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
+if (process.env.CLIENT_URL) {
+  const normalizedClientUrl = process.env.CLIENT_URL.trim().replace(/\/$/, '');
+  if (normalizedClientUrl && !allowedOrigins.includes(normalizedClientUrl)) {
+    allowedOrigins.push(normalizedClientUrl);
+  }
+}
+
 if (allowedOrigins.length === 0) {
   allowedOrigins.push(
     'http://localhost:3000',

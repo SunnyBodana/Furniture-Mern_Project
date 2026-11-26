@@ -13,9 +13,9 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: CLIENT_URL
-        sync: false
+        value: https://furniture-store-frontend-nzfw.onrender.com
       - key: CORS_ORIGINS
-        sync: false
+        value: https://furniture-store-frontend-nzfw.onrender.com
       - key: FIREBASE_PROJECT_ID
         sync: false
       - key: FIREBASE_CLIENT_EMAIL
@@ -42,7 +42,7 @@ services:
         destination: /index.html
     envVars:
       - key: REACT_APP_API_BASE_URL
-        sync: false
+        value: https://furniture-store-backend-tngl.onrender.com/api/v1
       - key: REACT_APP_FIREBASE_API_KEY
         sync: false
       - key: REACT_APP_FIREBASE_AUTH_DOMAIN

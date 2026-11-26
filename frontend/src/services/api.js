@@ -1,7 +1,12 @@
 import axios from 'axios';
 import { auth } from '../firebase';
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api/v1';
+const API_BASE_URL = (
+  process.env.REACT_APP_API_BASE_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://furniture-store-backend-tngl.onrender.com/api/v1'
+    : 'http://localhost:5000/api/v1')
+).replace(/\/$/, '');
 
 // Create axios instance
 const api = axios.create({
